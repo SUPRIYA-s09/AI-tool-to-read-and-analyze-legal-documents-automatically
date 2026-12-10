@@ -1,0 +1,6 @@
+{
+  "name": "ClauseDesk",
+  "description": "AI-powered legal contract reader and risk analyzer combining Python structural parsing with automated clause review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
