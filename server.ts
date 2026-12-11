@@ -1,7 +1,6 @@
 import "dotenv/config";
 import express, { type Request, type Response } from "express";
 import { spawn } from "node:child_process";
-import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GoogleGenAI, Type, type GenerateContentResponse } from "@google/genai";
@@ -649,7 +648,11 @@ ${originalExcerpt}`,
   if (process.env.NODE_ENV !== "production") {
     const { createServer } = await import("vite");
     const vite = await createServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: process.env.DISABLE_HMR !== "true",
+      },
       appType: "spa",
     });
     app.use(vite.middlewares);
