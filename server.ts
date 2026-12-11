@@ -645,13 +645,22 @@ ${originalExcerpt}`,
     }
   });
 
+  app.use("/api", (_req: Request, res: Response) => {
+    res.status(404).json({ error: "API route not found." });
+  });
+
+  app.get("/favicon.ico", (_req: Request, res: Response) => {
+    res.status(204).end();
+  });
+
   if (process.env.NODE_ENV !== "production") {
     const { createServer } = await import("vite");
     const vite = await createServer({
       server: {
         middlewareMode: true,
         allowedHosts: true,
-        hmr: process.env.DISABLE_HMR !== "true",
+        hmr: false,
+        ws: false,
       },
       appType: "spa",
     });

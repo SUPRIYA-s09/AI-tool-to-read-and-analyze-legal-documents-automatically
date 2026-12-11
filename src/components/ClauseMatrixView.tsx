@@ -183,11 +183,11 @@ export const ClauseMatrixView: React.FC<ClauseMatrixViewProps> = ({
               No clauses match your current search or risk filter.
             </div>
           ) : (
-            filteredClauses.map((clause) => {
+            filteredClauses.map((clause, idx) => {
               const isSelected = activeClause?.id === clause.id;
               return (
                 <div
-                  key={clause.id}
+                  key={`${clause.id}-${idx}`}
                   onClick={() => onSelectClause(clause.id)}
                   className={`p-5 rounded-xl border transition-colors cursor-pointer ${
                     isSelected

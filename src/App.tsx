@@ -133,7 +133,7 @@ export default function App() {
       }
 
       const newRecord: AnalyzedContractRecord = {
-        id: `contract-${Date.now()}`,
+        id: `contract-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         fileName: data.fileName || payload.fileName,
         analyzedAt: new Date().toLocaleDateString(undefined, {
           month: "short",
@@ -302,9 +302,9 @@ export default function App() {
       </header>
 
       {/* Main 1440px Workspace */}
-      <div className="flex-1 max-w-[1440px] w-full mx-auto flex flex-col lg:flex-row">
+      <div className="flex-1 max-w-[1440px] w-full mx-auto flex flex-col md:flex-row">
         {/* Left Sidebar */}
-        <aside className="w-full lg:w-72 shrink-0 border-b lg:border-b-0 lg:border-r border-slate-200 bg-stone-50/70 p-5 space-y-7">
+        <aside className="w-full md:w-64 lg:w-72 shrink-0 border-b md:border-b-0 md:border-r border-slate-200 bg-stone-50/70 p-5 space-y-6">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-xs font-semibold text-slate-500">Recent Contracts</h2>
@@ -365,8 +365,8 @@ export default function App() {
                 Python Section Outline
               </h2>
               <ul className="space-y-1">
-                {activeRecord.pythonAnalysis.sections.map((sec) => (
-                  <li key={sec.index}>
+                {activeRecord.pythonAnalysis.sections.map((sec, idx) => (
+                  <li key={`${sec.index}-${idx}`}>
                     <button
                       type="button"
                       onClick={() => {
